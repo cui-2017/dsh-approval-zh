@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chinese approval text",
+    "description": "Shows Chinese actions, access levels and common reasons on tool approval cards in the Chinese interface. Open the original reason to verify it. Unrecognized wording stays visible with review guidance. Local only, with no translation calls or automatic decisions. Disable to restore the standard text."
+  }
+}

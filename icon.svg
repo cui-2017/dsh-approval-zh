@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs><linearGradient id="zh-card" gradientUnits="userSpaceOnUse" x1="7" y1="8" x2="28" y2="28"><stop stop-color="#38B7AE"/><stop offset="1" stop-color="#3277C2"/></linearGradient></defs>
+  <path fill="url(#zh-card)" d="M11 7.5h14a4 4 0 0 1 4 4V21a4 4 0 0 1-4 4h-6.5l-5.6 4a.85.85 0 0 1-1.35-.7V25H11a4 4 0 0 1-4-4v-9.5a4 4 0 0 1 4-4Z"/>
+  <path d="M12.2 13.6h11.6v5.5H12.2zM18 10.8v11.1" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

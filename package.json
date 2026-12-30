@@ -1,0 +1,34 @@
+{
+  "name": "@cui-2017/dsh-approval-zh",
+  "version": "1.0.1",
+  "description": "Chinese text for tool approval cards with the original reason available locally",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cui-2017/dsh-approval-zh"
+  },
+  "engines": { "dsh": "0.4.0-rc.1 || 0.4.0-rc.2" },
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "icon.svg", "locale/*.json"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node scripts/build.mjs --check && node test/approval.test.mjs"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-approval", "@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

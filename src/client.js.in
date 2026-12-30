@@ -1,0 +1,63 @@
+window.__ModuleLoader__.load({
+  id: /* @PACKAGE_NAME@ */,
+  factory() {
+    'use strict';
+    const displayParts = (/* @DISPLAY_FACTORY@ */)();
+    const namespace = /* @LOCALE_NAMESPACE@ */;
+    const slot = 'conversation.composer';
+    const card = 'conversation.approval.card';
+
+    function select({ pendingInteraction: req, sessionId }) {
+      try {
+        if (!sessionId || req?.kind !== 'approval' || req.sessionId !== sessionId ||
+            typeof req.key !== 'string' || !req.key.startsWith('approval:') ||
+            typeof req.toolName !== 'string' || !req.toolName || typeof req.answer !== 'function' ||
+            typeof req.answerable !== 'boolean' || (req.callId !== undefined && typeof req.callId !== 'string') ||
+            (req.reason !== undefined && typeof req.reason !== 'string')) return null;
+        const parts = displayParts({ toolName: req.toolName, reason: req.reason, displayReason: req.displayReason });
+        return parts ? { req, parts } : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function ChineseApproval({ matched, renderFactorySlot, t }) {
+      const { req, parts } = matched;
+      const { title, detail, original, extra } = parts;
+      return renderFactorySlot(card, {
+        requestKey: req.key,
+        title,
+        description: extra ? `${detail}\n${t('original')}　${extra}` : detail,
+        ...(original ? { warning: { label: t('show'), title: t('original'), detail: original } } : {}),
+        ...(req.callId === undefined ? {} : { callId: req.callId }),
+        canAnswer: () => req.answerable,
+        onAllow: () => req.answer('allowed-once'),
+        onReject: () => req.answer('rejected'),
+      });
+    }
+
+    return {
+      inject: ['slots', 'locale'],
+      apply(ctx) {
+        ctx.effect(() => ctx.locale.register(namespace, 'zh', { show: '查看原文', original: '原始事由' }), namespace + ':zh');
+        ctx.effect(() => ctx.locale.register(namespace, 'en', { show: 'View original', original: 'Original reason' }), namespace + ':en');
+        // The slot controller is scoped to this plugin's lifetime. Its disposer also handles locale changes.
+        let remove;
+        function reconcile({ active }) {
+          if (/^zh(?:-|$)/i.test(active)) {
+            if (!remove) {
+              remove = ctx.slots.inject(slot, () =>
+                ctx.slots.inject('conversation.approval.detail', () =>
+                  ctx.slots.register({ name: slot, priority: 0.5, locale: namespace, select }, ChineseApproval)));
+            }
+          } else if (remove) {
+            remove();
+            remove = undefined;
+          }
+        }
+        ctx.on('locale/change', reconcile);
+        reconcile(ctx.locale.getLocale());
+      },
+    };
+  },
+});
