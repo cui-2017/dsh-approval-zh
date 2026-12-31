@@ -28,6 +28,10 @@ escalate sandbox to danger-full-access: The target is outside the workspace.
 
 ## 安装与升级
 
+插件已发布到 npm，包名为 `@cui-2017/dsh-approval-zh`。在 DSH 桌面的 **插件 → 添加插件** 中输入 `@cui-2017/dsh-approval-zh`（或固定版本 `@cui-2017/dsh-approval-zh@1.0.1`）即可在线安装；也可以使用命令行 `dsh plugin add @cui-2017/dsh-approval-zh`。
+
+无法联网或希望离线安装时，按以下步骤使用源码包或已打包的 `.tgz`：
+
 1. 在有仓库访问权的 GitHub 账号下[下载 v1.0.1 源码包](https://github.com/cui-2017/dsh-approval-zh/archive/refs/tags/v1.0.1.zip)，解压到一个可以长期保留的目录。仓库已包含构建好的客户端，无需额外编译。
 2. 如果已经安装 `@local/dsh-approval-zh`，先在 DSH 的 **插件 → 已安装** 中停用旧包。新旧包在列表中名称相同，可在详情页通过包名区分。第一次安装可跳过此步。
 3. 打开 **插件 → 添加插件**，输入解压后包含 `package.json` 的插件根目录绝对路径。也可以直接使用已打包的 `.tgz` 文件的绝对路径。核对包名和版本，按提示安装并启用。
