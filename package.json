@@ -2,7 +2,6 @@
   "name": "@cui-2017/dsh-approval-zh",
   "version": "1.0.1",
   "description": "Chinese text for tool approval cards with the original reason available locally",
-  "private": true,
   "type": "module",
   "repository": {
     "type": "git",
